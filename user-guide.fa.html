@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>راهنمای کاربر | Opportunity Crawler</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f7f6;
+      --surface: #fff;
+      --ink: #162f2b;
+      --muted: #465e59;
+      --line: #cddcd7;
+      --accent: #006451;
+      --wash: #e6f3ee;
+      --night: #102c29;
+      font: 16px/1.9 "Segoe UI", Tahoma, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    a { color: var(--accent); text-underline-offset: .24em; }
+    :focus-visible { outline: 3px solid #21a58a; outline-offset: 4px; }
+    .wrap { width: min(1200px, calc(100% - 3rem)); margin-inline: auto; }
+    .skip { position: absolute; inset-inline-start: 1rem; top: -5rem; background: white; padding: .5rem 1rem; }
+    .skip:focus { top: .5rem; }
+    header { background: var(--night); color: #fff; padding: clamp(2.5rem, 7vw, 5rem) 0; }
+    .product { color: #94dcc9; font-size: .85rem; letter-spacing: .07em; font-weight: 700; }
+    h1 { font-size: clamp(2rem, 5.2vw, 3.8rem); margin: .45rem 0 .75rem; line-height: 1.35; }
+    .lead { max-width: 62ch; font-size: 1.1rem; color: #dcf0ea; margin: 0 0 1.5rem; }
+    .start-link { display: inline-block; padding: .45rem 1rem; background: #d3f0e5; color: var(--night); border-radius: .4rem; font-weight: 700; text-decoration: none; }
+    .start-link:hover { background: #fff; }
+    .layout { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 3.5rem); padding-block: 2rem 4rem; }
+    nav { align-self: start; position: sticky; top: 1.25rem; padding: 1rem; border: 1px solid var(--line); background: var(--surface); border-radius: .65rem; }
+    nav strong { display: block; padding: 0 .55rem .35rem; }
+    nav ul { list-style: none; margin: 0; padding: 0; }
+    nav a { display: block; padding: .35rem .55rem; border-radius: .35rem; text-decoration: none; }
+    nav a:hover { background: var(--wash); text-decoration: underline; }
+    section { scroll-margin-top: 1rem; padding-block: 1.6rem; border-top: 1px solid var(--line); }
+    section:first-child { padding-top: 0; border-top: 0; }
+    h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); line-height: 1.45; margin: 0 0 .9rem; }
+    h3 { font-size: 1.15rem; line-height: 1.55; margin: 1.45rem 0 .45rem; }
+    p { margin: .45rem 0 .9rem; }
+    ol, ul { padding-inline-start: 1.45rem; }
+    li + li { margin-block-start: .35rem; }
+    code { direction: ltr; unicode-bidi: isolate; display: inline-block; max-width: 100%; overflow-wrap: anywhere; font: .9em/1.6 Consolas, monospace; background: var(--wash); padding: 0 .28rem; border-radius: .22rem; }
+    pre { direction: ltr; text-align: left; overflow-x: auto; background: var(--night); color: #eefcf7; padding: .9rem 1rem; border-radius: .5rem; margin: .45rem 0 1rem; tab-size: 2; }
+    pre code { display: inline; padding: 0; background: transparent; overflow-wrap: normal; }
+    .note { border-inline-start: .25rem solid var(--accent); background: var(--wash); padding: .65rem .9rem; margin-block: 1rem; }
+    .note p { margin: 0; }
+    .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .panel { padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--surface); }
+    .panel h3 { margin-top: 0; }
+    .panel p:last-child { margin-bottom: 0; }
+    .table { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: .5rem; margin-block: .8rem 1.1rem; background: var(--surface); }
+    table { border-collapse: collapse; width: 100%; line-height: 1.65; }
+    th, td { padding: .55rem .7rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+    thead th { background: var(--wash); }
+    tr:last-child > * { border-bottom: 0; }
+    caption { font-weight: 700; text-align: start; padding: .55rem .7rem; }
+    dl { margin-block: .8rem; }
+    dt { font-weight: 700; margin-block-start: .65rem; }
+    dd { margin: .1rem 0 .65rem; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 1.2rem; }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 2rem); }
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      nav { position: static; }
+      nav ul { columns: 2; }
+      nav li { break-inside: avoid; }
+    }
+    @media (max-width: 470px) {
+      .columns { grid-template-columns: 1fr; }
+      th, td { padding: .45rem; }
+    }
+    @media print {
+      :root { font-size: 10pt; }
+      body, header, pre, code { background: #fff; color: #111; }
+      .wrap { width: auto; }
+      header { padding-block: 0 .5rem; }
+      .lead, .product { color: #111; }
+      nav, .skip, .start-link, footer { display: none; }
+      .layout { display: block; padding: 0; }
+      section { padding-block: .65rem; }
+      h2, h3 { break-after: avoid; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid #aaa; }
+      .table { overflow: visible; }
+      tr, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#content">رفتن به متن راهنما</a>
+  <header>
+    <div class="wrap">
+      <div class="product"><bdi lang="en">OPPORTUNITY CRAWLER</bdi></div>
+      <h1>راهنمای یافتن فرصت‌های<br>تحصیلی و شغلی</h1>
+      <p class="lead">از نصب ابزار و آماده‌کردن رزومه تا پیدا کردن برنامه‌های کارشناسی ارشد و آگهی‌های کار، خواندن امتیازها و وارد کردن نتایج به Application Hub.</p>
+      <a class="start-link" href="#api">شروع با API محلی</a>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <nav aria-label="فهرست راهنما">
+      <strong>در این راهنما</strong>
+      <ul>
+        <li><a href="#overview">ابزار چه کاری انجام می‌دهد؟</a></li>
+        <li><a href="#api">جست‌وجو با API محلی</a></li>
+        <li><a href="#collections">ریز‌نمرات و فایل‌های تجمعی</a></li>
+        <li><a href="#start">نصب و اولین اجرا</a></li>
+        <li><a href="#scenarios">مثال‌های تحصیل و کار</a></li>
+        <li><a href="#preferences">تنظیم رزومه و ترجیحات</a></li>
+        <li><a href="#sources">منابع و تنظیم جست‌وجو</a></li>
+        <li><a href="#sponsors">بررسی نشانه‌های اسپانسر</a></li>
+        <li><a href="#model">مدل زبانی و حریم خصوصی</a></li>
+        <li><a href="#results">خواندن و وارد کردن نتایج</a></li>
+        <li><a href="#rerun">اجرای دوباره و رفع خطا</a></li>
+      </ul>
+    </nav>
+
+    <main id="content">
+      <section id="overview">
+        <h2>ابزار چه کاری انجام می‌دهد؟</h2>
+        <p>این ابزار رزومه را روی رایانهٔ شما می‌خواند، در منابع عمومی جست‌وجو می‌کند و فرصت‌ها را در یک فایل CSV بر اساس تناسب با پروفایل و ترجیحات شما مرتب می‌کند. می‌توانید با API محلی و درخواست JSON جست‌وجو کنید یا از خط فرمان استفاده کنید. این صفحه فقط راهنماست و خودش جست‌وجو نمی‌کند.</p>
+        <div class="columns">
+          <div class="panel"><h3>برای تحصیل</h3><p>برنامه‌های دانشگاهی را پیدا کنید و شهریه، هزینهٔ درخواست، تاریخ اپلای، زبان تدریس و تناسب ریزنمرات با پیش‌نیازهای دوره را کنار هم ببینید.</p></div>
+          <div class="panel"><h3>برای کار</h3><p>آگهی‌ها را بر اساس مهارت و سابقه بسنجید و در صورت وجود اطلاعات، نوع استخدام، حقوق، دورکاری و وضعیت اسپانسر را ببینید.</p></div>
+        </div>
+        <p>ابزار برای اولویت‌بندی است؛ درخواست پذیرش یا استخدام را ارسال نمی‌کند و نتیجهٔ پذیرش، استخدام یا ویزا را تعیین نمی‌کند. برای اقدام، صفحهٔ رسمی هر فرصت را بررسی کنید.</p>
+      </section>
+
+      <section id="api">
+        <h2>جست‌وجو با API محلی، بدون تغییر فایل تنظیمات</h2>
+        <p>اگر هر بار کشور، کلیدواژه یا معیارهای متفاوتی می‌خواهید، آن‌ها را مستقیماً در یک درخواست JSON بفرستید. تغییرها فقط برای همان اجرا اعمال می‌شوند و فایل‌های YAML دست‌نخورده می‌مانند.</p>
+
+        <h3>قدم ۱: سرویس را راه بیندازید</h3>
+        <p>از پوشهٔ اصلی پروژه، ابتدا محیط پایتون را طبق <a href="#start">راهنمای نصب</a> بسازید، سپس در PowerShell اجرا کنید:</p>
+        <pre tabindex="0"><code>.\.venv\Scripts\python.exe -m pip install -e ".[api]"
+.\.venv\Scripts\python.exe -m crawler.api</code></pre>
+        <p>در macOS یا Linux از <code>./.venv/bin/python</code> به‌جای مسیر ویندوز استفاده کنید. ترمینال سرویس را باز بگذارید و درخواست‌ها را از ترمینال دوم بفرستید. صفحهٔ <a href="http://127.0.0.1:8000/docs">آزمایش API</a> پس از راه‌اندازی در مرورگر در دسترس است. اگر پورت ۸۰۰۰ اشغال بود، سرویس را با <code>--port 8001</code> اجرا کنید و پورت نمونه‌ها را عوض کنید.</p>
+
+        <h3>قدم ۲: رزومه و منابع را مشخص کنید</h3>
+        <p>یک رزومه در <code>data/input</code> بگذارید. اگر چند رزومه دارید، داخل JSON کلید <code>resume</code> را با نام فایل، مثلاً <code>"resume": "my-resume.pdf"</code>، بفرستید؛ مسیر کامل لازم نیست. برای دیدن منابع کاری کانادا این دستور را وارد کنید:</p>
+        <pre tabindex="0"><code>Invoke-RestMethod 'http://127.0.0.1:8000/v1/portals?mode=work&amp;country=CA'</code></pre>
+        <p>در macOS یا Linux، همین نشانی را داخل کوتیشن به <code>curl</code> بدهید. اگر پارامترها را حذف کنید، همهٔ منابع پیکربندی‌شده همراه شناسه، کشور، حالت و وضعیت فعال‌بودن نمایش داده می‌شوند.</p>
+
+        <h3>قدم ۳: حالت، کشور و جزئیات را در JSON بفرستید</h3>
+        <p>این مثال آگهی‌های کار کانادا و هلند را با دو کلیدواژه جست‌وجو می‌کند، برای هر منبع حداکثر یک صفحه و ۱۰ فرصت در نظر می‌گیرد و نیاز به اسپانسر را در امتیازدهی لحاظ می‌کند. در PowerShell کل نمونه را وارد کنید:</p>
+        <pre tabindex="0"><code>$crawlerRequest = @'
+{
+  "mode": "work",
+  "countries": ["CA", "NL"],
+  "details": {
+    "queries": ["data analyst", "business intelligence analyst"],
+    "max_pages": 1,
+    "max_records": 10,
+    "portals": {"eures_nl": {"filters": {"sortSearch": "BEST_MATCH"}}},
+    "preferences": {"requires_sponsorship": true}
+  }
+}
+'@
+$crawlerRun = Invoke-RestMethod -Method Post `
+  -Uri 'http://127.0.0.1:8000/v1/runs' `
+  -ContentType 'application/json' -Body $crawlerRequest
+$crawlerRun</code></pre>
+        <p>در macOS یا Linux، بخش JSON (از <code>{</code> تا <code>}</code>) را در فایل دلخواهی مثل <code>search.json</code> ذخیره کنید و این دستور را اجرا کنید. در صفحهٔ آزمایش API نیز می‌توانید همان JSON را در <code>POST /v1/runs</code> وارد کنید:</p>
+        <pre tabindex="0"><code>curl -sS -H 'Content-Type: application/json' --data-binary @search.json http://127.0.0.1:8000/v1/runs</code></pre>
+        <div class="table" tabindex="0" role="region" aria-label="قرارداد ورودی API">
+          <table>
+            <thead><tr><th scope="col">کلید JSON</th><th scope="col">چه مقداری بفرستید؟</th></tr></thead>
+            <tbody>
+              <tr><td><code>mode</code>، <code>countries</code></td><td>حالت <code>academic</code> برای تحصیل، <code>work</code> برای کار و <code>both</code> برای هر دو. کشورها را با کد دوحرفی بزرگ وارد کنید: <code>DE</code>، <code>FI</code>، <code>CA</code>، <code>NL</code> یا <code>GB</code>. اگر کشور ندهید، همهٔ کشورهای حالت انتخابی در نظر گرفته می‌شوند.</td></tr>
+              <tr><td><code>portals</code> در سطح اصلی</td><td>فهرست شناسه‌ها برای محدودکردن منابع. مثلاً <code>["daad_de"]</code> فقط DAAD را انتخاب می‌کند. انتخاب صریح برای منبع غیرفعال هم مجاز است، اگر با کشور و حالت بخواند.</td></tr>
+              <tr><td><code>details.queries</code>، <code>details.max_pages</code>، <code>details.max_records</code></td><td>کلیدواژه‌ها به‌صورت فهرست متن؛ سقف صفحه و فرصت به‌صورت عدد صحیح. این سقف‌ها برای هر منبع جداگانه‌اند. <code>details.title_contains</code> اختیاری است و دست‌کم یکی از عبارت‌های آن باید در عنوان آگهی باشد.</td></tr>
+              <tr><td><code>details.portals</code></td><td>برای هر شناسهٔ انتخاب‌شده، کلیدواژه و سقف‌های جداگانه یا <code>filters</code> بفرستید. فیلترهای اختصاصی به‌صورت کلید و مقدار متنی هستند و جایگزین فیلترهای فعلی همان پورتال می‌شوند. فقط منابعی که در فهرست <code>supports_browser: true</code> دارند، <code>browser: true</code> می‌پذیرند.</td></tr>
+              <tr><td><code>details.preferences</code></td><td>بودجه، ورودی دلخواه، آیلتس، سابقه، نیاز به اسپانسر و دیگر <a href="#preferences">ترجیحات امتیازدهی</a> را با همان نام کلیدها در JSON وارد کنید. این موارد برای امتیازدهی هستند؛ به‌خودی‌خود ردیف‌ها را حذف نمی‌کنند.</td></tr>
+              <tr><td><code>details.cache_ttl_hours</code>، <code>use_llm</code></td><td>مثلاً <code>0</code> برای دریافت دوبارهٔ جزئیات. API به‌طور پیش‌فرض مدل زبانی را فراخوانی نمی‌کند. اگر درگاه را از قبل <a href="#model">تنظیم کرده‌اید</a>، با <code>"use_llm": true</code> آن را برای همان درخواست فعال کنید.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>برای یک مثال تحصیلی، همین درخواست را با بدنهٔ زیر تکرار کنید: فقط منابع تحصیلی آلمان و فنلاند را می‌گردد و بودجهٔ سالانهٔ یورویی را در رتبه‌بندی لحاظ می‌کند:</p>
+        <pre tabindex="0"><code>{
+  "mode": "academic",
+  "countries": ["DE", "FI"],
+  "details": {
+    "queries": ["data science"],
+    "max_pages": 1,
+    "preferences": {"annual_tuition_budget": {"EUR": 12000}, "ielts_current": 6.5}
+  }
+}</code></pre>
+
+        <h3>قدم ۴: CSV و گزارش را بردارید</h3>
+        <p>درخواست باز می‌ماند تا جست‌وجو تمام شود. پاسخ HTTP ۲۰۱ شامل <code>run_id</code>، <code>rows_exported</code>، <code>status</code>، مسیر فایل‌ها روی رایانه و نشانی دانلود است. اگر <code>status</code> برابر <code>partial</code> بود، قبل از استفاده از CSV گزارش را بخوانید. خطای ۴۲۲ یعنی باید ورودی یا تنظیماتی را که پیام مشخص کرده اصلاح کنید.</p>
+        <p>CSV به‌طور خودکار در <code>data/output/api/&lt;run_id&gt;/opportunities.csv</code> و گزارش کنار آن ذخیره می‌شود. از پوشهٔ اصلی پروژه، مسیرها را از پاسخ بخوانید:</p>
+        <pre tabindex="0"><code>Get-Item -LiteralPath $crawlerRun.csv_path
+Get-Content -LiteralPath $crawlerRun.report_path -Encoding utf8</code></pre>
+        <p>در صورت نیاز به دانلود از API، از <code>csv_url</code> و <code>report_url</code> در پاسخ استفاده کنید. هر درخواست پوشهٔ مستقل دارد و نتیجهٔ قبلی یا خروجی خط فرمان را جایگزین نمی‌کند.</p>
+      </section>
+
+      <section id="collections">
+        <h2>ریز‌نمرات و فایل‌های تجمعی</h2>
+        <h3>قدم ۱: ورودی‌ها را در پوشهٔ پروژه بگذارید</h3>
+        <p>رزومهٔ <code>resume.pdf</code> و فایل ریزنمرات را کنار هم در <code>data/input</code> بگذارید. در جست‌وجوی تحصیلی، اگر فقط یکی از فایل‌های <code>bachelor-grades.pdf</code>، <code>bachelor_grades.pdf</code> یا <code>bachelor_graddes.pdf</code> وجود داشته باشد، ابزار آن را خودکار پیدا می‌کند. برای نام دیگر یا وجود چند فایل با این نام‌ها، فایل مدنظر را با <code>transcript</code> مشخص کنید. فایل و داده‌های ریزنمرات به درگاه مدل ارسال نمی‌شوند؛ مدل برای این بخش فقط متن پیش‌نیازهای عمومی را می‌خواند.</p>
+        <p>اگر PDF اسکن شده یا لایهٔ متن ندارد، افزونهٔ OCR محلی را نصب کنید. برای محیط نمونهٔ ویندوز:</p>
+        <pre tabindex="0"><code>.\.venv\Scripts\python.exe -m pip install -e ".[api,ocr]"</code></pre>
+        <p>اگر OCR رشته، معدل یا مقیاسی را که در سند دیده‌اید تشخیص نداد، می‌توانید همان مقدار را با <code>transcript_metadata</code> وارد کنید: <code>degree_field</code>، <code>overall_grade</code> و <code>grade_scale</code>. مقیاس‌ها <code>out_of_20</code>، <code>gpa4</code>، <code>de</code> و <code>percent</code> هستند. مقیاس را حدس نزنید؛ بدون آن تطبیق نمره قطعی نیست.</p>
+        <p>برای حذف PDF و OCR از اجرای بعدی، رزومه و ریزنمرات را در یک فایل Markdown بگذارید: ابتدا رزومه، سپس بخش <code>## Bachelor's transcript</code> با رشته، معدل و مقیاس و جدول <code>Course title | Credits | Grade | Effect</code>. در درخواست فقط <code>"resume": "resume-academic.md"</code> را بفرستید و کلید <code>transcript</code> را حذف کنید. در این حالت API ریزنمرات را از خود Markdown می‌خواند، نه از PDF موجود در پوشهٔ ورودی.</p>
+        <h3>قدم ۲: یک اجرای آزمایشی بگیرید</h3>
+        <p>پس از <a href="#api">راه‌اندازی API</a> و <a href="#model">تنظیم درگاه مدل</a>، از پوشهٔ پروژه این نمونه را برای حداکثر سه برنامه در DAAD اجرا کنید. چون هنوز شناسهٔ مجموعه نداده‌اید، هیچ فایل تجمعی تغییر نمی‌کند.</p>
+        <pre tabindex="0"><code>$api = 'http://127.0.0.1:8000'
+$academicRequest = @{
+    mode          = 'academic'
+    countries     = @('DE')
+    portals       = @('daad_de')
+    resume        = 'resume.pdf'
+    transcript    = 'bachelor-grades.pdf'
+    use_llm       = $true
+    details       = @{
+        queries = @('Data Analytics')
+        max_records = 3
+        title_contains = @('Data Analytics', 'Data and Analytics')
+        portals = @{ daad_de = @{ program_levels = @('master') } }
+    }
+}
+$trial = Invoke-RestMethod -Method Post -Uri "$api/v1/runs" `
+    -ContentType 'application/json' -Body ($academicRequest | ConvertTo-Json -Depth 8)
+$trial | Select-Object status, rows_exported, csv_path
+(Invoke-RestMethod "$api$($trial.report_url)").llm</code></pre>
+        <p>اگر فیلتر عنوان بیش از حد محدود بود، عبارت‌های دیگری به <code>title_contains</code> اضافه کنید یا این کلید را حذف کنید. برای اجرای بدون مدل، <code>use_llm</code> را <code>$false</code> بگذارید؛ در این حالت ترجمهٔ انگلیسی انجام نمی‌شود.</p>
+
+        <h3>قدم ۳: مجموعه را بسازید و بسته‌های بعدی را اضافه کنید</h3>
+        <p>در همان PowerShell، سقف سه‌تایی آزمایش را بردارید و شناسهٔ مجموعه را اضافه کنید:</p>
+        <pre tabindex="0"><code>$academicRequest.details.Remove('max_records')
+$academicRequest['collection_id'] = 'de-data-analytics'
+$academicRequest['batch_size'] = 100
+$run = Invoke-RestMethod -Method Post -Uri "$api/v1/runs" `
+    -ContentType 'application/json' -Body ($academicRequest | ConvertTo-Json -Depth 8)
+$run | Select-Object status, collection_listings_added, collection_rows_added, collection_csv_path
+Import-Csv -LiteralPath $run.collection_csv_path -Encoding utf8 |
+    Select-Object -First 5 title, program_level, application_deadline, requirements_match_percent, transcript_compatibility</code></pre>
+        <p>برای بستهٔ بعدی همین درخواست را تکرار کنید. می‌توانید کلیدواژه‌ها یا فیلترها را تغییر دهید و همان شناسه را نگه دارید. ابزار شناسه‌های ثبت‌شده در همان منبع را رد می‌کند؛ امتیاز و تاریخ آخرین مشاهدهٔ ردیف‌های قبلی هم تغییر نمی‌کند. اگر می‌خواهید بعد از اصلاح مقیاس نمره یا عوض‌کردن مدل، آگهی‌های قبلی دوباره ارزیابی شوند، این بار شناسه ندهید یا شناسهٔ جدیدی بسازید.</p>
+        <p><code>batch_size</code> سقف تعداد موقعیت‌های جدید در کل درخواست است، اما <code>details.max_records</code> سقف جداگانهٔ هر منبع است. چند ورودی برای یک برنامه می‌تواند چند ردیف بسازد؛ به همین دلیل <code>collection_listings_added</code> با <code>collection_rows_added</code> لزوماً برابر نیست. محدودیت صفحه، فیلتر عنوان و نتیجه‌های تکراری می‌توانند تعداد موقعیت‌های جدید را کمتر کنند. در گزارش هر منبع، <code>title_filtered</code> تعداد نتیجه‌هایی را نشان می‌دهد که فیلتر عنوان کنار گذاشته است.</p>
+        <p>فایل <code>csv_path</code> فقط خروجی همان اجراست. مسیر فایل تجمعی در <code>collection_csv_path</code> می‌آید و از <code>collection_csv_url</code> هم می‌توانید آن را دانلود کنید. فایل تجمعی نام اصلی ستون‌ها را نگه می‌دارد و ردیف‌های تازه را به انتها اضافه می‌کند؛ کل فایل از نو مرتب نمی‌شود.</p>
+        <p>برای یک مجموعهٔ کاری جدا، درخواست زیر را بفرستید. شناسه باید با حرف کوچک انگلیسی یا رقم شروع شود و حداکثر ۶۴ نویسه داشته باشد؛ بعد از نویسهٔ اول می‌توانید از خط تیره و زیرخط هم استفاده کنید.</p>
+        <pre tabindex="0"><code>$workRequest = @{
+    mode          = 'work'
+    countries     = @('DE')
+    portals       = @('make_it_in_de')
+    resume        = 'resume.pdf'
+    collection_id = 'de-work-data'
+    batch_size    = 100
+    details       = @{ queries = @('Data Analyst', 'Data Analytics') }
+}
+Invoke-RestMethod -Method Post -Uri "$api/v1/runs" `
+    -ContentType 'application/json' -Body ($workRequest | ConvertTo-Json -Depth 8)</code></pre>
+
+        <h3>قدم ۴: اطلاعات تحصیلی و نتیجهٔ تطبیق را بخوانید</h3>
+        <ul>
+          <li><code>application_open_date</code> و <code>application_deadline</code> تاریخ باز و بسته‌شدن درخواست‌اند؛ <code>start_date</code> تاریخ شروع دوره است. <code>application_fee_eur</code> هزینهٔ درخواست به یورو است، نه شهریه یا سهم ترم. سلول خالی یعنی هزینه تأیید نشده؛ صفر یعنی منبع صریحاً درخواست را رایگان اعلام کرده یا هزینهٔ صفر ذکر کرده است.</li>
+          <li><code>university_url</code> و <code>university_check_status</code> منبع و نتیجهٔ بررسی دانشگاه را نشان می‌دهند. فیلدهای تأیید یا تکمیل‌شده در <code>university_verified_fields</code> و اختلاف‌ها با کاتالوگ در <code>university_conflicts</code> ثبت می‌شوند.</li>
+          <li><code>requirements_pdf_status</code> وضعیت خواندن PDFهای عمومی را نشان می‌دهد: <code>read</code>، <code>partial</code>، <code>unavailable</code> یا <code>not_linked</code>. <code>requirements_match_percent</code> درصد پوشش درس‌های پیش‌نیاز است؛ مثلاً اگر سه مورد از چهار پیش‌نیاز با درس‌های شما تطبیق داشته باشد، مقدار ۷۵ است. این عدد احتمال پذیرش نیست و وقتی دادهٔ کافی برای مقایسه نداریم خالی می‌ماند. <code>transcript_compatibility</code> و <code>compatibility_notes</code> نتیجهٔ مقایسهٔ رشته و نمره را جداگانه نشان می‌دهند. نمره‌ها فقط روی مقیاس یکسان و مستند مقایسه می‌شوند.</li>
+          <li><code>program_level</code> سطح دوره را مشخص می‌کند؛ DAAD با تنظیم بالا ارشد را می‌گردد و می‌تواند <code>bachelor</code> یا <code>doctorate</code> را هم جست‌وجو کند. متن آلمانی در صورت پاسخ معتبر مدل به انگلیسی در <code>description</code> می‌آید؛ متن اصلی در <code>original_description</code> محفوظ است.</li>
+        </ul>
+        <p><code>status: ok</code> به این معنی نیست که همهٔ PDFها در دسترس بوده‌اند یا مدل هر ردیف را پردازش کرده است. وضعیت هر ردیف و بخش <code>llm</code> گزارش را بخوانید. در بسته‌های بزرگ، <code>*_budget_skips</code> نشان می‌دهد بعضی فراخوانی‌ها به‌خاطر سقف اجرا انجام نشده‌اند. می‌توانید <code>details.max_llm_calls_per_run</code> و <code>details.max_estimated_tokens_per_run</code> را با توجه به بودجهٔ درگاه برای همان اجرا تغییر دهید.</p>
+      </section>
+
+      <section id="start">
+        <h2>نصب و اولین اجرا از خط فرمان</h2>
+        <p>به فایل‌های پروژه، پایتون نسخهٔ ۳٫۱۱ یا بالاتر و اینترنت برای دریافت بسته‌ها و جست‌وجوی منابع نیاز دارید. ترمینال را در پوشهٔ اصلی پروژه باز کنید؛ همان‌جایی که <code>pyproject.toml</code> قرار دارد.</p>
+
+        <h3>قدم ۱: ساخت محیط پایتون و نصب ابزار</h3>
+        <p>در ویندوز، این دستورها را در PowerShell وارد کنید:</p>
+        <pre tabindex="0"><code>py -3 --version
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+New-Item -ItemType Directory -Force data/input,data/reference</code></pre>
+        <p>در macOS یا Linux، این دستورها را در ترمینال وارد کنید:</p>
+        <pre tabindex="0"><code>python3 --version
+python3 -m venv .venv
+./.venv/bin/python -m pip install -e .
+mkdir -p data/input data/reference</code></pre>
+        <p>دستورهای بعدی با مسیر ویندوز نوشته شده‌اند. در macOS یا Linux فقط <code>.\.venv\Scripts\python.exe</code> را با <code>./.venv/bin/python</code> جایگزین کنید؛ بقیهٔ دستور یکسان است.</p>
+
+        <h3>قدم ۲: آماده‌کردن رزومه</h3>
+        <p>یک فایل <code>PDF</code> متنی، <code>DOCX</code>، <code>MD</code> یا <code>TXT</code> در <code>data/input</code> بگذارید. برای تمرین، فایلی به نام <code>resume.txt</code> با کدگذاری UTF-8 بسازید و این متن فرضی را در آن قرار دهید:</p>
+        <pre tabindex="0"><code>Data Analyst Resume
+Education: Bachelor of Statistics
+Experience: 3 years of professional experience
+Skills: Python, SQL, pandas, data analysis</code></pre>
+        <p>اگر PDF فقط تصویر است، ابتدا آن را روی رایانهٔ خود به متن قابل خواندن تبدیل کنید یا نسخهٔ متنی رزومه را بدهید. اگر چند رزومه در پوشه دارید یا فایل در مسیر دیگری است، با <code>--resume</code> آن را مشخص کنید.</p>
+
+        <h3>قدم ۳: ببینید چه چیزی از رزومه خوانده شده است</h3>
+        <pre tabindex="0"><code>.\.venv\Scripts\python.exe -m crawler.cli profile --resume "data/input/resume.txt"</code></pre>
+        <p>فایل <code>data/cache/profile.json</code> را باز کنید. برای رزومهٔ نمونه، باید <code>bachelor</code>، سه سال سابقه و مهارت‌هایی مانند <code>Python</code> و <code>SQL</code> را ببینید. اگر مدرک یا سابقه اشتباه بود، آن را در <a href="#preferences">تنظیمات پروفایل</a> اصلاح کنید.</p>
+
+        <h3>قدم ۴: یک جست‌وجوی کوچک انجام دهید</h3>
+        <pre tabindex="0"><code>.\.venv\Scripts\python.exe -m crawler.cli run --no-llm --portal daad_de --resume "data/input/resume.txt"</code></pre>
+        <p>این دستور فقط DAAD را جست‌وجو می‌کند. گزینهٔ <code>--no-llm</code> یعنی بدون مدل زبانی، نه بدون اینترنت. پس از پایان، ابتدا <code>data/output/run_report.json</code> و بعد <code>data/output/opportunities.csv</code> را باز کنید. تعداد نتایج به پاسخ سایت و کلیدواژه‌های تنظیم‌شده بستگی دارد.</p>
+      </section>
+
+      <section id="scenarios">
+        <h2>مثال‌های تحصیل و کار</h2>
+        <p>این نمونه‌ها فرض می‌کنند فقط یک رزومهٔ معتبر در <code>data/input</code> دارید. برای چند رزومه، به آخر دستور <code>--resume "data/input/resume.txt"</code> اضافه کنید.</p>
+
+        <h3>فقط کارشناسی ارشد: آلمان و فنلاند</h3>
+        <ol>
+          <li>برای جست‌وجو در DAAD و Studyinfo، این دستور را وارد کنید:</li>
+        </ol>
+        <pre tabindex="0"><code>.\.venv\Scripts\python.exe -m crawler.cli run --no-llm --kind academic --portal daad_de --portal studyinfo_fi</code></pre>
+        <ol start="2">
+          <li>در CSV، ستون‌های <code>intake</code>، <code>application_deadline</code>، <code>teaching_language</code> و <code>budget_status</code> را بررسی کنید. اگر برای یک برنامه چند ورودی مستند وجود داشته باشد، هر ورودی ردیف جداگانه دارد.</li>
+          <li>برای دیدن شرایط کامل، <code>source_url</code> یا در صورت وجود <code>application_url</code> را باز کنید.</li>
+        </ol>
+        <p>برای همهٔ منابع تحصیلیِ فعال، گزینه‌های <code>--portal</code> را حذف کنید و <code>--kind academic</code> را نگه دارید.</p>
+
+        <h3>فقط کار: جست‌وجوی تحلیلگر داده در کانادا و هلند</h3>
+        <ol>
+          <li>کلیدواژه را برای <code>jobbank_ca</code> و <code>eures_nl</code> در <a href="#search-config">تنظیمات جست‌وجو</a> بررسی کنید. مقدار پیش‌فرض هر دو <code>data analyst</code> است.</li>
+          <li>جست‌وجو را به آگهی‌های کارِ این دو منبع محدود کنید:</li>
+        </ol>
+        <pre tabindex="0"><code>.\.venv\Scripts\python.exe -m crawler.cli run --no-llm --kind work --portal jobbank_ca --portal eures_nl</code></pre>
+        <ol start="3">
+          <li>در نتایج ابتدا <code>eligibility</code> و سپس <code>skills</code>، <code>min_years_experience</code>، <code>remote</code> و <code>salary_min</code>/<code>salary_max</code> را بخوانید. اگر به ویزای کاری نیاز دارید، <code>sponsorship</code> را جدا از امکان درخواست بین‌المللی بررسی کنید.</li>
+        </ol>
+        <p>برای همهٔ منابع کاریِ فعال، فقط <code>--kind work</code> را نگه دارید.</p>
+
+        <h3>تحصیل و کار در یک فایل</h3>
+        <p>هیچ نوع یا پورتالی مشخص نکنید تا همهٔ منابع فعال برای هر دو نوع بررسی شوند:</p>
+        <pre tabindex="0"><code>.\.venv\Scripts\python.exe -m crawler.cli run --no-llm</code></pre>
+        <p>در CSV با ستون <code>opportunity_type</code> بین <code>academic</code> و <code>work</code> تفکیک کنید. اجرای خط فرمان، اگر به مرحلهٔ خروجی برسد، CSV و گزارش پیش‌فرض اجرای قبلی را جایگزین می‌کند؛ برای مقایسه از آن‌ها نسخه‌ای جدا نگه دارید. در <a href="#collections">API و مجموعه‌ها</a> مسیر ذخیره و رفتار خروجی متفاوت است.</p>
+      </section>
+
+      <section id="preferences">
+        <h2>تنظیم رزومه و ترجیحات</h2>
+        <p>فایل <code>config/candidate_preferences.yaml</code> را باز کنید، مقادیر موجود را به‌جای افزودن کلید تکراری تغییر دهید و فایل را ذخیره کنید. این نمونه برای متقاضی فرضیِ دارای سه سال سابقه است که آلمان و فنلاند را ترجیح می‌دهد:</p>
+        <pre tabindex="0"><code>target_countries: ["DE", "FI"]
+target_intakes: ["Autumn 2027"]
+preferred_skills: ["Python", "SQL"]
+annual_tuition_budget: {EUR: 12000}
+ielts_current: 6.0
+ielts_target: 6.5
+requires_sponsorship: true
+requires_family_route: false
+degree_override: bachelor
+years_experience_override: 3</code></pre>
+        <dl>
+          <dt>کشور، ورودی و مهارت ترجیحی</dt>
+          <dd><code>target_countries</code> کدهای دوحرفی کشور را می‌گیرد؛ برای نمونه <code>DE</code> و <code>FI</code>. <code>target_intakes</code> را مطابق نام ورودی در منبع بنویسید. این موارد و <code>preferred_skills</code> بر امتیاز اثر می‌گذارند؛ منابع یا نتایج را حذف نمی‌کنند. برای محدود کردن منابع، از <code>--portal</code> استفاده کنید.</dd>
+          <dt>شهریه و آیلتس</dt>
+          <dd>بودجه سقف سالانه برای هر ارز است. مثلاً شهریهٔ سالانهٔ <bdi>10,000 EUR</bdi> در بودجهٔ نمونه جا می‌شود، اما شهریه‌ای به دلار کانادا بدون سقف <code>CAD</code> قابل مقایسه نیست. ابزار تبدیل ارز نمی‌کند، شهریهٔ دوره‌ای نامشخص را سالانه نمی‌کند و هزینهٔ زندگی را حساب نمی‌کند. نمرهٔ واقعی و هدف آیلتس را جدا وارد کنید؛ هدف به‌جای نمرهٔ واقعی استفاده نمی‌شود.</dd>
+          <dt>نیاز به اسپانسر یا مسیر همراه خانواده</dt>
+          <dd>فقط اگر این موارد برای شما لازم‌اند، مقدار مربوط را <code>true</code> بگذارید. اگر مسیر همراه لازم باشد و منبع چیزی نگوید، وضعیت آن تأییدشده نیست؛ سکوت منبع به معنای رد یا پذیرش نیست.</dd>
+          <dt>اصلاح مدرک و سابقه</dt>
+          <dd>اگر رزومه با عبارت‌هایی که ابزار می‌شناسد نوشته نشده یا داده اشتباه خوانده شده، از <code>degree_override</code> با یکی از مقادیر <code>bachelor</code>، <code>master</code> یا <code>doctorate</code> و از <code>years_experience_override</code> با تعداد سال واقعی استفاده کنید. مقدار <code>null</code> یعنی اصلاح دستی ندارد.</dd>
+        </dl>
+        <p>دستور <code>profile</code> را دوباره اجرا کنید تا اطلاعاتی را که استخراج شده بررسی کنید؛ سپس <code>run</code> را اجرا کنید تا CSV با تنظیمات جدید ساخته شود. <code>profile</code> به‌تنهایی جست‌وجو یا CSV تولید نمی‌کند.</p>
+      </section>
+
+      <section id="sources">
+        <h2>منابع و تنظیم جست‌وجو</h2>
+        <p>برای دیدن شناسهٔ پورتال‌ها، نوع فرصت و کشور از خود ابزار، این دستور را وارد کنید:</p>
+        <pre tabindex="0"><code>.\.venv\Scripts\python.exe -m crawler.cli portals</code></pre>
+        <div class="table" tabindex="0" role="region" aria-label="جدول شناسه‌های پورتال">
+          <table>
+            <caption>شناسه‌هایی که می‌توانید به <code>--portal</code> بدهید</caption>
+            <thead><tr><th scope="col">نوع</th><th scope="col">کشور</th><th scope="col">منبع</th><th scope="col">شناسه</th></tr></thead>
+            <tbody>
+              <tr><td>تحصیل</td><td>آلمان</td><td><bdi>DAAD</bdi></td><td><code>daad_de</code></td></tr>
+              <tr><td>تحصیل</td><td>اتریش</td><td><bdi>Studienwahl</bdi></td><td><code>studienwahl_at</code></td></tr>
+              <tr><td>تحصیل</td><td>کانادا</td><td><bdi>EduCanada</bdi></td><td><code>educanada_ca</code></td></tr>
+              <tr><td>تحصیل</td><td>فنلاند</td><td><bdi>Studyinfo</bdi></td><td><code>studyinfo_fi</code></td></tr>
+              <tr><td>تحصیل</td><td>سوئد</td><td><bdi>University Admissions</bdi></td><td><code>univ_admissions_se</code></td></tr>
+              <tr><td>تحصیل</td><td>فرانسه</td><td><bdi>Campus France</bdi></td><td><code>campusfrance_fr</code></td></tr>
+              <tr><td>کار</td><td>آلمان</td><td><bdi>BA Jobsuche</bdi></td><td><code>make_it_in_de</code></td></tr>
+              <tr><td>کار</td><td>کانادا</td><td><bdi>Job Bank</bdi></td><td><code>jobbank_ca</code></td></tr>
+              <tr><td>کار</td><td>هلند</td><td><bdi>EURES</bdi>، محدود به هلند</td><td><code>eures_nl</code></td></tr>
+              <tr><td>کار</td><td>اتریش</td><td><bdi>Work in Austria</bdi></td><td><code>work_in_at</code></td></tr>
+              <tr><td>کار</td><td>ایرلند</td><td><bdi>JobsIreland</bdi></td><td><code>jobs_ie</code></td></tr>
+              <tr><td>کار</td><td>بریتانیا</td><td><bdi>DWP Find a Job</bdi>، پیش‌فرض غیرفعال</td><td><code>govuk_jobs</code></td></tr>
+              <tr><td>کار</td><td>فنلاند</td><td><bdi>Work in Finland</bdi></td><td><code>work_in_fi</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>شناسهٔ <code>make_it_in_de</code> در این پروژه از BA Jobsuche می‌خواند؛ وجود یک آگهی در این نتیجه، نشان نمی‌دهد آگهی در فهرست Make it in Germany آمده یا اسپانسر دارد. برای امتحان منبع بریتانیا می‌توانید صریحاً <code>--portal govuk_jobs</code> بدهید؛ اگر سایت اجازهٔ دسترسی ندهد، دلیل را در گزارش بررسی کنید.</p>
+
+        <h3 id="search-config">تغییر کلیدواژه و اندازهٔ جست‌وجو</h3>
+        <ol>
+          <li>فایل <code>config/search_filters.yaml</code> را باز کنید. زیر کلید موجود <code>portals</code>، تنظیمات <code>jobbank_ca</code> را با نمونهٔ زیر جایگزین کنید؛ سایر منابع را دست‌نخورده بگذارید.</li>
+        </ol>
+        <pre tabindex="0"><code>  jobbank_ca:
+    enabled: true
+    queries: ["data analyst", "business intelligence analyst"]
+    max_pages: 2
+    max_records: 15</code></pre>
+        <ol start="2">
+          <li>فقط همان منبع را دوباره اجرا کنید تا اثر تنظیمات را در گزارش ببینید:</li>
+        </ol>
+        <pre tabindex="0"><code>.\.venv\Scripts\python.exe -m crawler.cli run --no-llm --portal jobbank_ca</code></pre>
+        <p><code>max_pages</code> و <code>max_records</code> سقف‌اند، نه تعداد تضمین‌شده. کلیدواژه‌ها از رزومه ساخته نمی‌شوند و برای جست‌وجو به پورتال فرستاده می‌شوند. برای Campus France مثلاً <code>informatique</code> را امتحان کنید. اگر <code>filters</code> می‌گذارید، نام و مقدار پارامتر را مطابق همان پورتال انتخاب کنید؛ فیلتر مشترکی برای همهٔ منابع نیست.</p>
+        <p>با <code>enabled: false</code> منبع از اجرای پیش‌فرض کنار می‌رود، ولی انتخاب صریح با <code>--portal</code> هنوز ممکن است. تنظیمات سراسری همین فایل فاصلهٔ درخواست‌ها (<code>min_request_interval_seconds</code>)، تعداد دریافت‌های هم‌زمان (<code>concurrency</code>) و مهلت پاسخ (<code>timeout_seconds</code>) را تعیین می‌کند.</p>
+
+        <h3>در صورت نیاز: استفاده از مرورگر برای Work in Finland</h3>
+        <p>در اجرای معمول به مرورگر نیازی نیست. اگر خوراک عمومی Work in Finland نتیجه‌ای نداد و می‌خواهید مسیر جایگزینِ مجاز را فعال کنید، افزونهٔ مرورگر و Chromium را نصب کنید:</p>
+        <pre tabindex="0"><code>.\.venv\Scripts\python.exe -m pip install -e ".[browser]"
+.\.venv\Scripts\python.exe -m playwright install chromium</code></pre>
+        <p>در <code>config/search_filters.yaml</code> فقط برای ورودی <code>work_in_fi</code> گزینهٔ <code>browser: true</code> را بگذارید. سپس این منبع را جدا اجرا کنید:</p>
+        <pre tabindex="0"><code>.\.venv\Scripts\python.exe -m crawler.cli run --no-llm --portal work_in_fi</code></pre>
+        <p>مرورگر برای منابعی که از این مسیر پشتیبانی نمی‌کنند فعال نمی‌شود. ابزار وارد حساب‌های کاربری نمی‌شود و محدودیت دسترسی پورتال را دور نمی‌زند.</p>
+      </section>
+
+      <section id="sponsors">
+        <h2>بررسی نشانه‌های اسپانسر</h2>
+        <p>برای آگهی‌های هلند و بریتانیا می‌توانید فهرست به‌روز کارفرمایانِ دارای مجوز را به‌صورت فایل محلی اضافه کنید. نتیجهٔ تطبیق نام در ستون جداگانه‌ای می‌آید و جایگزین متن آگهی نمی‌شود.</p>
+        <ol>
+          <li>برای هلند <code>nl_sponsors.csv</code> یا <code>nl_sponsors.json</code> و برای بریتانیا <code>uk_sponsors.csv</code> یا <code>uk_sponsors.json</code> را در <code>data/reference</code> بگذارید.</li>
+          <li>در CSV، ستون نامی مثل <code>name</code>، <code>Organisation Name</code> یا <code>Naam</code> داشته باشید. JSON می‌تواند آرایه‌ای از نام‌ها یا شیءهایی با همین کلیدها باشد. این نمونه فقط قالب را با نام‌های فرضی نشان می‌دهد:</li>
+        </ol>
+        <pre tabindex="0"><code>name
+Example Analytics B.V.
+Example Research Group</code></pre>
+        <ol start="3"><li>برای بررسی نمونهٔ هلند، پورتال EURES را اجرا کنید:</li></ol>
+        <pre tabindex="0"><code>.\.venv\Scripts\python.exe -m crawler.cli run --no-llm --kind work --portal eures_nl</code></pre>
+        <p><code>licensed_match</code> یعنی نام کارفرما با یک نام در فهرست محلی تطبیق یافته؛ <code>possible_match</code> یعنی تطبیق احتمالی و نیازمند بررسی؛ <code>no_match</code> یعنی نام پیدا نشده؛ و <code>not_checked</code> یعنی تطبیق انجام نشده است. برای مثال، اگر آگهیِ کارفرمایی با نتیجهٔ <code>licensed_match</code> دربارهٔ اسپانسر سکوت کند، <code>sponsorship</code> همچنان می‌تواند <code>unknown</code> باشد. امکان درخواست از خارج هم اثبات اسپانسر نیست.</p>
+      </section>
+
+      <section id="model">
+        <h2>مدل زبانی و حریم خصوصی</h2>
+        <p>بدون مدل زبانی، ابزار داده‌های قابل استخراج از منبع را می‌خواند و محلی امتیاز می‌دهد. اتصال مدل زبانی اختیاری است: می‌تواند در استخراج اطلاعات از متن عمومی آگهی و ارزیابی تناسب موضوعی، آمادگی و هدف‌ها کمک کند.</p>
+        <h3>فعال کردن اتصال اختیاری</h3>
+        <ol>
+          <li>اگر هنوز فایل <code>.env</code> ندارید، در PowerShell نسخهٔ نمونه را کپی کنید:</li>
+        </ol>
+        <pre tabindex="0"><code>Copy-Item -LiteralPath .env.example -Destination .env</code></pre>
+        <p>در macOS یا Linux معادل آن <code>cp .env.example .env</code> است. اگر <code>.env</code> از قبل وجود دارد، همان فایل را ویرایش کنید.</p>
+        <ol start="2">
+          <li>چهار مقدار را در خود فایل <code>.env</code> وارد کنید: <code>LLM_API_KEY</code>، نشانی <code>LLM_BASE_URL</code> و شناسه‌های مشخص <code>LLM_EXTRACTION_MODEL</code> و <code>LLM_SCORING_MODEL</code>. مقادیر را از ارائه‌دهندهٔ سرویس بگیرید؛ ابزار این تنظیمات را از متغیرهای محیط ترمینال نمی‌خواند.</li>
+          <li>درگاه باید Chat Completions با JSON Schema سخت‌گیرانه، <code>temperature: 0</code> و <code>max_completion_tokens</code> را بپذیرد. برای درگاه غیرمحلی از HTTPS استفاده کنید و شناسهٔ مدل را <code>auto</code> یا <code>latest</code> نگذارید.</li>
+          <li>بدون <code>--no-llm</code> یک منبع را امتحان کنید و بخش <code>llm</code> گزارش را بخوانید:</li>
+        </ol>
+        <pre tabindex="0"><code>.\.venv\Scripts\python.exe -m crawler.cli run --portal daad_de</code></pre>
+        <p>اگر درگاه درخواست را می‌پذیرد ولی خروجی با قالب JSON نمی‌خواند، می‌توانید در <code>.env</code> گزینهٔ <code>LLM_SCHEMA_IN_PROMPT=true</code> را اضافه کنید. با این گزینه قالب در متن دستور هم فرستاده می‌شود و بررسی سخت‌گیرانهٔ پاسخ همچنان برقرار است. اگر مدل خطای <code>HTTP 502</code> می‌دهد، این گزینه اتصال را درست نمی‌کند؛ ابتدا مدلی را امتحان کنید که به درخواست ساده پاسخ می‌دهد.</p>
+        <p>برای محدود کردن مصرف، در <code>config/search_filters.yaml</code> سقف تعداد فراخوانی‌ها (<code>max_llm_calls_per_run</code>)، سقف توکن تخمینی (<code>max_estimated_tokens_per_run</code>) و سقف اندازهٔ ورودی (<code>max_llm_input_bytes</code>) را تنظیم کنید. وقتی کلید وجود ندارد، مدل استفاده نمی‌شود. اگر فراخوانی ناموفق شود یا بودجهٔ اجرا تمام شود، ابزار به پردازش محلی برمی‌گردد.</p>
+        <aside class="note"><p><strong>چه چیزی از رایانه خارج می‌شود؟</strong> فایل رزومه و متن خام آن ارسال نمی‌شود. برای استخراج، فقط محتوای عمومی فرصت به درگاه می‌رود. برای امتیازدهی، خلاصهٔ محدود پروفایل شامل مهارت‌های شناخته‌شده، مدرک، سابقه، نمره‌های آیلتس و نیاز به اسپانسر یا مسیر همراه می‌تواند ارسال شود؛ اطلاعات تماس، مسیر فایل و متن آزاد رزومه ارسال نمی‌شود. برای حذف فراخوانی درگاه از <code>--no-llm</code> استفاده کنید.</p></aside>
+      </section>
+
+      <section id="results">
+        <h2>خواندن و وارد کردن نتایج</h2>
+        <h3>قدم ۱: گزارش اجرا را باز کنید</h3>
+        <p>در <code>data/output/run_report.json</code> به <code>status</code> کلی، بعد وضعیت هر منبع در <code>portals</code> نگاه کنید. برای نمونه، این گزارش فرضی می‌گوید سه فرصت کشف شده اما جزئیات یکی با خطا همراه بوده است:</p>
+        <pre tabindex="0"><code>{
+  "status": "partial",
+  "portals": {
+    "daad_de": {
+      "status": "partial",
+      "discovered": 3,
+      "fetched": 2,
+      "raw_cache_hits": 0,
+      "parsed": 2,
+      "rows": 2,
+      "errors": {"detail: HTTP 503": 1}
+    }
+  },
+  "rows_exported": 2
+}</code></pre>
+        <p><code>discovered</code> تعداد موارد کشف‌شده، <code>fetched</code> جزئیات دریافت‌شده از شبکه، <code>raw_cache_hits</code> جزئیات خوانده‌شده از کش، <code>parsed</code> فرصت‌های پردازش‌شده و <code>rows</code> تعداد ردیف‌های آن منبع قبل از حذف تکراری‌هاست. <code>rows_exported</code> تعداد ردیف‌های نهایی و <code>duplicate_rows</code> تعداد ردیف‌های تکراری حذف‌شده است. گزارش آمار مدل زبانی و <code>csv_sha256</code> (اثر انگشت فایل CSV) را هم نگه می‌دارد.</p>
+
+        <h3>قدم ۲: CSV را بر اساس وضعیت و دلیل امتیاز بخوانید</h3>
+        <p>فایل <code>data/output/opportunities.csv</code> از امتیاز بالاتر به پایین‌تر مرتب شده است. ستون‌های زیر کمک می‌کنند تشخیص دهید کدام ردیف ارزش پیگیری دارد:</p>
+        <div class="table" tabindex="0" role="region" aria-label="جدول ستون‌های کاربردی CSV">
+          <table>
+            <thead><tr><th scope="col">دنبال چه هستید؟</th><th scope="col">ستون‌های مرتبط</th></tr></thead>
+            <tbody>
+              <tr><td>شناسایی فرصت و مراجعه به منبع</td><td><code>opportunity_id</code>، <code>title</code>، <code>organization</code>، <code>country</code>، <code>location</code>، <code>source_name</code>، <code>source_url</code>، <code>application_url</code></td></tr>
+              <tr><td>زمان اقدام و جزئیات تحصیل</td><td><code>intake</code>، <code>start_date</code>، <code>application_deadline</code>، <code>teaching_language</code>، <code>degree_required</code>، <code>ielts_minimum</code>، <code>tuition_amount</code>، <code>tuition_currency</code>، <code>tuition_period</code> و <code>budget_status</code></td></tr>
+              <tr><td>جزئیات شغل</td><td><code>employment_type</code>، <code>remote</code>، <code>salary_min</code>، <code>salary_max</code>، <code>salary_currency</code>، <code>salary_period</code> و <code>min_years_experience</code></td></tr>
+              <tr><td>امکان اقدام، دلیل و شاهد</td><td><code>score</code>، <code>eligibility</code>، <code>score_rationale</code>، <code>evidence</code>، <code>international_eligible</code>، <code>sponsorship</code> و <code>family_route</code></td></tr>
+              <tr><td>پیگیری در طول زمان</td><td><code>first_seen_at</code> و <code>last_seen_at</code> زمان مشاهده توسط ابزارند، نه زمان انتشار آگهی. <code>application_status</code> با <code>not_applied</code> صادر می‌شود؛ ابزار خودش درخواست نمی‌فرستد یا وضعیت درخواست شما را پیگیری نمی‌کند.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>امتیاز از سه بخش می‌آید: تطابق مهارت‌ها (تا ۴۵)، ارزیابی موضوع، آمادگی و هدف‌ها (تا ۳۵)، و ترجیحات (تا ۲۰). اگر ارزیابی مدل در دسترس نباشد، بخش دوم ۱۷٫۵ امتیاز پایه دارد. بعد، وضعیت شرایط سقف امتیاز را تعیین می‌کند:</p>
+        <div class="table" tabindex="0" role="region" aria-label="جدول وضعیت فرصت و سقف امتیاز">
+          <table>
+            <thead><tr><th scope="col">وضعیت</th><th scope="col">معنا در این ابزار</th><th scope="col">سقف امتیاز</th></tr></thead>
+            <tbody>
+              <tr><td><code>eligible</code></td><td>بررسی‌های قابل انجام مانعی نشان نداده‌اند؛ به معنای تأیید نهایی نیست.</td><td>۱۰۰</td></tr>
+              <tr><td><code>unknown</code></td><td>دادهٔ کافی برای تأیید شرایط در دست نیست.</td><td>۸۵</td></tr>
+              <tr><td><code>conditional</code></td><td>شرطی برای بررسی یا برآورده‌کردن باقی مانده است؛ مثلاً نمرهٔ فعلی آیلتس کافی نیست.</td><td>۶۵</td></tr>
+              <tr><td><code>ineligible</code></td><td>بر اساس دادهٔ موجود مانع صریحی وجود دارد؛ مثلاً مهلت گذشته است.</td><td>۲۰</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>مثال فرضی:</strong> برنامه‌ای با شهریهٔ سالانهٔ <bdi>10,000 EUR</bdi> و حداقل آیلتس ۶٫۵ را در نظر بگیرید. با بودجهٔ <bdi>12,000 EUR</bdi> و نمرهٔ فعلی ۶، بودجه <code>within_budget</code> است، اما اگر هدف شما ۶٫۵ باشد، نمرهٔ هدف هنوز شرط را برآورده نکرده است. بدون مانع صریح دیگر، وضعیت <code>conditional</code> است و امتیاز از ۶۵ بالاتر نمی‌رود. دلیل را در <code>score_rationale</code> و شاهد موجود را در <code>evidence</code> ببینید.</p>
+        <p>عدد یا تاریخ خالی یعنی منبع دادهٔ قابل استفاده نداده است، نه صفر. وضعیت‌هایی مانند اسپانسر ممکن است صریحاً <code>unknown</code> باشند. فهرست‌هایی مثل مهارت‌ها و شاهدها درون سلول‌ها به‌صورت JSON نوشته می‌شوند.</p>
+
+        <h3>قدم ۳: خروجی را برای برنامهٔ مقصد آماده کنید</h3>
+        <ol>
+          <li>برای بررسی دستی، CSV را با کدگذاری UTF-8 در ابزار صفحه‌گستردهٔ خود وارد کنید. برای دیدن دلیل امتیاز و شواهد، ستون‌های مربوط را کنار عنوان و لینک نگه دارید.</li>
+          <li>اگر Application Hub یا ابزار مقصد نام ستون‌های متفاوتی می‌خواهد، فایل <code>config/hub_column_map.yaml</code> را ویرایش کنید. مثلاً:</li>
+        </ol>
+        <pre tabindex="0"><code>opportunity_type: type
+organization: institution_or_employer
+application_deadline: deadline
+source_url: listing_url</code></pre>
+        <ol start="3">
+          <li>دوباره همان دستور <code>run</code> را اجرا کنید. قبل از وارد کردن فایل جدید، سرستون‌ها را با قالب مقصد مقایسه کنید. ستون‌های بدون تغییر با نام اصلی خود باقی می‌مانند؛ نام‌های خروجی نباید تکراری باشند.</li>
+        </ol>
+        <p>این نگاشت فقط نام سرستون‌ها را تغییر می‌دهد؛ ابزار خودش داده‌ای به Application Hub نمی‌فرستد.</p>
+      </section>
+
+      <section id="rerun">
+        <h2>اجرای دوباره و رفع خطا</h2>
+        <h3>پیشرفت درخواست را در ترمینال ببینید</h3>
+        <p><code>LOG_LEVEL=INFO</code> در <code>.env</code> دریافت درخواست، خواندن رزومه و ریزنمرات، شروع و پایان هر منبع، پیشرفت بسته‌ها و ساخت فایل خروجی را نشان می‌دهد. برای دیدن جزئیات هر موقعیت، وضعیت HTTP، کش، بررسی سایت دانشگاه و PDF و خطاهای مدل، آن را به <code>LOG_LEVEL=DEBUG</code> تغییر دهید و API را دوباره اجرا کنید. شناسهٔ <code>run</code> در لاگ با <code>run_id</code> در پاسخ یکی است. کلید API، متن مدارک و متن کامل پیام‌ها وارد لاگ نمی‌شود.</p>
+        <h3>نتایج را تازه کنید یا دو اجرا را مقایسه کنید</h3>
+        <ol>
+          <li>اگر خروجی قبلی را برای مقایسه لازم دارید، CSV و گزارش را قبل از اجرا با نام دیگری ذخیره کنید. برای نمونه در PowerShell:</li>
+        </ol>
+        <pre tabindex="0"><code>Copy-Item data/output/opportunities.csv data/output/opportunities-before.csv
+Copy-Item data/output/run_report.json data/output/run-report-before.json</code></pre>
+        <ol start="2">
+          <li>همان دستور <code>run</code> قبلی را بزنید. کشفِ فرصت‌ها دوباره روی منابع انجام می‌شود. در تنظیمات فعلی، جزئیات تا ۴ ساعت می‌توانند از کش خوانده شوند. اگر می‌خواهید جزئیات هم دوباره دریافت شوند، مقدار موجود را در <code>config/search_filters.yaml</code> به این شکل تغییر دهید:</li>
+        </ol>
+        <pre tabindex="0"><code>cache_ttl_hours: 0</code></pre>
+        <ol start="3"><li>برای مقایسه، شناسه و زمان‌های مشاهده را ببینید. ردیفی که در جست‌وجوی جدید پیدا و پردازش نشده در CSV جدید نمی‌آید؛ نبودن آن لزوماً به معنی بسته‌شدن فرصت نیست.</li></ol>
+        <p>تاریخچهٔ مشاهده در <code>data/state.db</code> و نسخه‌های دادهٔ عمومی در <code>data/cache/raw</code> می‌مانند. پاسخ‌های ذخیره‌شدهٔ مدل زبانی، در صورت استفادهٔ دوباره، بودجهٔ فراخوانی را مصرف نمی‌کنند.</p>
+
+        <h3>اگر اجرا طبق انتظار پیش نرفت</h3>
+        <div class="table" tabindex="0" role="region" aria-label="جدول رفع خطا">
+          <table>
+            <thead><tr><th scope="col">نشانه</th><th scope="col">چه کار کنید؟</th></tr></thead>
+            <tbody>
+              <tr><td>رزومه پیدا نشد یا بیش از یکی وجود دارد</td><td>یک فایل پشتیبانی‌شده در <code>data/input</code> بگذارید یا <code>--resume</code> بدهید. مسیر نسبی رزومه نسبت به <code>--root</code> خوانده می‌شود؛ اگر <code>--root</code> نداده‌اید، همان پوشهٔ فعلی است.</td></tr>
+              <tr><td>پورتال <code>empty</code> است</td><td>این پورتال در این اجرا موردی پیدا نکرده است. کلیدواژه، زبان کلیدواژه و سقف جست‌وجو را بررسی کنید. این وضعیت به‌خودی‌خود خطای اجرا نیست.</td></tr>
+              <tr><td>پورتال <code>partial</code> یا <code>failed</code> است</td><td>کلیدهای <code>discovery:</code>، <code>detail:</code> یا <code>parse:</code> را در <code>errors</code> بخوانید. اگر مشکل موقت است، فقط همان منبع را دوباره اجرا کنید؛ در صورت منع دسترسی، از منبع دیگری استفاده کنید.</td></tr>
+              <tr><td>فرمان با کد ۱ یا ۲ تمام شد</td><td>کد ۱ یعنی اجرای ناقص با CSV و گزارشِ قابل بررسی؛ کد ۲ معمولاً به آماده‌سازی یا ورودی مربوط است، مثل رزومه، YAML یا شناسهٔ منبع. در حالت دوم پیام ترمینال را بخوانید؛ ممکن است فایل‌های خروجی از اجرای قبلی باشند.</td></tr>
+              <tr><td>تنظیمات یا امتیازها عوض نشده‌اند</td><td>مطمئن شوید فایل‌های پوشهٔ <code>config</code> درست را ویرایش کرده‌اید و بعد از آن <code>run</code> زده‌اید. برای مقایسهٔ منصفانه، پورتال‌ها و حالتِ با مدل/بدون مدل را ثابت نگه دارید.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>دیدن راهنمای خود فرمان</h3>
+        <pre tabindex="0"><code>.\.venv\Scripts\python.exe -m crawler.cli --help
+.\.venv\Scripts\python.exe -m crawler.cli run --help</code></pre>
+        <p>اگر از پوشه‌ای دیگر اجرا می‌کنید، به شرطی که ابزار در همان مفسر پایتون نصب شده باشد، می‌توانید مسیر پوشهٔ پروژه را بدهید. در این مثال فرضی، مسیر را با مسیر واقعی خود عوض کنید:</p>
+        <pre tabindex="0"><code>python -m crawler.cli run --root "C:/Projects/crawler-service" --resume "data/input/resume.txt" --no-llm --portal daad_de</code></pre>
+      </section>
+    </main>
+  </div>
+
+  <footer><div class="wrap"><a href="#top">بازگشت به بالای راهنما</a></div></footer>
+</body>
+</html>

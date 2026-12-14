@@ -1,0 +1,7 @@
+# Canonical field: Application Hub column name. Unmapped fields keep their names.
+# Examples:
+# opportunity_type: type
+# organization: institution_or_employer
+# application_deadline: deadline
+# source_url: listing_url
+{}

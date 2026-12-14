@@ -1,0 +1,8 @@
+)]}',
+{"sokresultatItems":[
+  {"slutdatum":"2027-01-15","terminsId":"30",
+   "anmalningsalternativ":{"anmalningsalternativKod":"M1150","antagningsomgangKod":"MASTERHT27",
+   "titel":"Master’s Programme in Data Science","organisation":"Example University","studieort":"Example City",
+   "program":true,"utbildningsniva":"adv","ar":2027,"anmalningskod":"MASTERHT27-X-M1150",
+   "studieavgiftTotal":300000,"undervisningssprak":"English","valdaAmnesNamn":["Data Science"]}}
+], "totaltAntalTraffar":1}

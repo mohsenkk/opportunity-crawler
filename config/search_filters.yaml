@@ -1,0 +1,23 @@
+user_agent: "OpportunityCrawler/0.1"
+min_request_interval_seconds: 2.0
+concurrency: 4
+timeout_seconds: 25.0
+cache_ttl_hours: 4 # Resume using recent details; set 0 to refresh all detail pages.
+max_llm_calls_per_run: 100
+max_estimated_tokens_per_run: 250000
+max_llm_input_bytes: 12000
+
+portals:
+  daad_de:             {queries: ["data science"], max_pages: 2, max_records: 10}
+  studienwahl_at:       {queries: ["data"], max_pages: 4, max_records: 8}
+  educanada_ca:        {queries: ["data science"], max_pages: 2, max_records: 10}
+  studyinfo_fi:       {queries: ["data science"], max_pages: 2, max_records: 8}
+  univ_admissions_se:  {queries: ["data science"], max_pages: 2, max_records: 10}
+  campusfrance_fr:     {queries: ["informatique"], max_pages: 1, max_records: 10}
+  make_it_in_de:       {queries: ["Data Analyst"], max_pages: 2, max_records: 10}
+  jobbank_ca:          {queries: ["data analyst"], max_pages: 2, max_records: 10}
+  eures_nl:            {queries: ["data analyst"], max_pages: 2, max_records: 10}
+  work_in_at:          {queries: ["data"], max_pages: 2, max_records: 8}
+  jobs_ie:             {queries: ["data"], max_pages: 2, max_records: 10}
+  govuk_jobs:          {enabled: false, queries: ["data analyst"], max_pages: 2, max_records: 10}
+  work_in_fi:          {queries: ["data"], max_pages: 2, max_records: 10}

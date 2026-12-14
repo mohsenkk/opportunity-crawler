@@ -1,0 +1,11 @@
+# Blank lists mean no preference. Dates and amounts are local-only.
+target_intakes: []              # Example: ["Winter semester", "Autumn 2027"]
+target_countries: []            # ISO country codes, e.g. ["DE", "FI", "CA"]
+preferred_skills: []            # Used locally by the score, not sent to the gateway.
+annual_tuition_budget: {}       # Example: {EUR: 12000, CAD: 18000}
+ielts_current: null
+ielts_target: null
+requires_sponsorship: false
+requires_family_route: false
+degree_override: null           # bachelor | master | doctorate
+years_experience_override: null

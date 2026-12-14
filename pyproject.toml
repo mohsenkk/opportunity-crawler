@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opportunity-crawler"
+version = "0.1.0"
+description = "Local resume-aware academic and work opportunity crawler"
+requires-python = ">=3.11"
+dependencies = [
+  "typer>=0.15,<1",
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2.7,<3",
+  "PyYAML>=6,<7",
+  "python-dotenv>=1,<2",
+  "httpx[http2]>=0.28,<1",
+  "tenacity>=9,<10",
+  "beautifulsoup4>=4.12,<5",
+  "lxml>=5,<8",
+  "markdownify>=1,<2",
+  "pypdf>=5,<8",
+  "python-docx>=1,<2",
+  "openai>=1.68,<3",
+]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1"]
+ocr = ["pypdfium2>=4.30,<6", "rapidocr>=3,<4", "onnxruntime>=1.20,<2"]
+browser = ["playwright>=1.50,<2"]
+test = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2"]
+
+[project.scripts]
+opportunity-crawler = "crawler.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
